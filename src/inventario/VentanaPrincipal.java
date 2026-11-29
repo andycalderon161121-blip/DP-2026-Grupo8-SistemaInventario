@@ -8,6 +8,7 @@ import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 
 public class VentanaPrincipal extends JFrame {
+
     private final Inventario inventario;
     private final JComboBox<Producto> comboProductos;
     private final DefaultTableModel modelo;
@@ -22,18 +23,20 @@ public class VentanaPrincipal extends JFrame {
         setSize(850, 570);
         setLocationRelativeTo(null);
         setLayout(new BorderLayout(10, 10));
-        
 
         JLabel titulo = new JLabel("CONTROL DE INVENTARIO", SwingConstants.CENTER);
         titulo.setFont(new Font("Arial", Font.BOLD, 22));
         add(titulo, BorderLayout.NORTH);
 
         modelo = new DefaultTableModel(new Object[]{"Código", "Producto", "Stock", "Estado"}, 0) {
-            @Override public boolean isCellEditable(int row, int column) { return false; }
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
         };
         JTable tabla = new JTable(modelo);
         tabla.setRowHeight(25);
-        tabla.getTableHeader().setFont(new Font("Arial",Font.BOLD,12));
+        tabla.getTableHeader().setFont(new Font("Arial", Font.BOLD, 12));
         cargarTabla();
 
         areaAlertas = new JTextArea(5, 25);
@@ -43,6 +46,7 @@ public class VentanaPrincipal extends JFrame {
         historial.setEditable(false);
         historial.setLineWrap(true);
 
+        // PATRÓN OBSERVER: se registran los ConcreteObserver en el Subject (Inventario).
         inventario.agregarObservador(new PanelInventarioObserver(modelo));
         inventario.agregarObservador(new AlertaStockObserver(areaAlertas));
 
@@ -68,7 +72,9 @@ public class VentanaPrincipal extends JFrame {
             public java.awt.Component getListCellRendererComponent(JList<?> list, Object value,
                     int index, boolean isSelected, boolean cellHasFocus) {
                 super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
-                if (value instanceof Producto) setText(((Producto) value).getNombre());
+                if (value instanceof Producto) {
+                    setText(((Producto) value).getNombre());
+                }
                 return this;
             }
         });
@@ -91,17 +97,21 @@ public class VentanaPrincipal extends JFrame {
         modelo.setRowCount(0);
         for (Producto p : inventario.getProductos()) {
             modelo.addRow(new Object[]{p.getCodigo(), p.getNombre(), p.getStock(),
-                    p.tieneStockBajo() ? "STOCK BAJO" : "Disponible"});
+                p.tieneStockBajo() ? "STOCK BAJO" : "Disponible"});
         }
     }
 
     private void realizarMovimiento(MovimientoFactory factory, int cantidad) {
         Producto producto = (Producto) comboProductos.getSelectedItem();
-        if (producto == null) return;
+        if (producto == null) {
+            return;
+        }
 
         try {
-   
+            // PATRÓN FACTORY METHOD: la ventana solo conoce el Creator (MovimientoFactory);
+            // la fábrica concreta decide qué movimiento crear.
             MovimientoStock movimiento = factory.crearMovimiento();
+            // PATRÓN OBSERVER: Inventario ejecuta el movimiento y notifica a los observadores.
             inventario.registrarMovimiento(producto, movimiento, cantidad);
             historial.append(movimiento.getTipo() + " de " + cantidad + " unidades: "
                     + producto.getNombre() + ". Stock actual: " + producto.getStock() + "\n");
@@ -111,4 +121,3 @@ public class VentanaPrincipal extends JFrame {
         }
     }
 }
-

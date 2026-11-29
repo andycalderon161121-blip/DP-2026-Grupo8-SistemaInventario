@@ -1,5 +1,9 @@
 package inventario;
-
+/**
+ * PATRÓN OBSERVER (comportamiento)
+ * Rol: CONCRETE OBSERVER.
+ * Al ser notificado, actualiza el stock y el estado en la tabla.
+ */
 import javax.swing.table.DefaultTableModel;
 
 public class PanelInventarioObserver implements ObservadorInventario {

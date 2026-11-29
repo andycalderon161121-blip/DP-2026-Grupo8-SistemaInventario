@@ -1,5 +1,10 @@
 package inventario;
-
+/**
+ * PATRÓN OBSERVER (comportamiento)
+ * Rol: SUBJECT.
+ * Mantiene la lista de observadores y los notifica después de cada
+ * movimiento (notificarObservadores), sin conocer sus detalles.
+ */
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;

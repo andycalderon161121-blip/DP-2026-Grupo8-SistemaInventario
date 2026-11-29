@@ -1,5 +1,9 @@
 package inventario;
-
+/**
+ * PATRÓN OBSERVER (comportamiento)
+ * Rol: CONCRETE OBSERVER.
+ * Al ser notificado, muestra una alerta si el producto tiene stock bajo.
+ */
 import javax.swing.JTextArea;
 
 public class AlertaStockObserver implements ObservadorInventario {
