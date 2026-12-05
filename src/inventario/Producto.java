@@ -1,5 +1,9 @@
 package inventario;
-
+/**
+ * Representa un producto dentro del sistema de control de inventario.
+ * Encapsula su información básica, la gestión segura de su stock
+ * y la validación del umbral de stock mínimo.
+ */
 public class Producto {
     private final String codigo;
     private final String nombre;
