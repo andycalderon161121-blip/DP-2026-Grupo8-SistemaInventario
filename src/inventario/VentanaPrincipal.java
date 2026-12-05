@@ -55,12 +55,27 @@ public class VentanaPrincipal extends JFrame {
         centro.add(new JScrollPane(tabla), BorderLayout.CENTER);
 
         JPanel panelInfo = new JPanel(new GridLayout(1, 2, 8, 8));
+        
+      
         JPanel panelAlerta = new JPanel(new BorderLayout());
-        panelAlerta.add(new JLabel(" Alertas de stock"), BorderLayout.NORTH);
-        panelAlerta.add(new JScrollPane(areaAlertas), BorderLayout.CENTER);
+        
+        JLabel tituloAlertas = new JLabel("Alertas de Stock");
+        tituloAlertas.setFont(new Font("Arial", Font.BOLD, 12));
+        panelAlerta.add(tituloAlertas, BorderLayout.NORTH);
+        
+        panelAlerta.add(new JScrollPane(areaAlertas),BorderLayout.CENTER);
+        
         JPanel panelHistorial = new JPanel(new BorderLayout());
-        panelHistorial.add(new JLabel(" Historial de movimientos"), BorderLayout.NORTH);
+        
+        JLabel tituloHistorial = new JLabel(" Historial de movimientos");
+        tituloHistorial.setFont(new Font("Arial", Font.BOLD, 12));
+        panelHistorial.add(tituloHistorial, BorderLayout.NORTH);
+        
         panelHistorial.add(new JScrollPane(historial), BorderLayout.CENTER);
+        
+        
+        
+        
         panelInfo.add(panelAlerta);
         panelInfo.add(panelHistorial);
         centro.add(panelInfo, BorderLayout.SOUTH);
