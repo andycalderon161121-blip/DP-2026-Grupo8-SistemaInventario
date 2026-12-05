@@ -7,7 +7,11 @@ import java.awt.GridLayout;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 
-
+/**
+ * Ventana principal de la interfaz gráfica del sistema de control de inventario.
+ * Coordina la visualización de productos, alertas de stock, historial de movimientos
+ * y el registro de operaciones mediante los patrones Factory Method y Observer.
+ */
 public class VentanaPrincipal extends JFrame {
 
     private final Inventario inventario;
