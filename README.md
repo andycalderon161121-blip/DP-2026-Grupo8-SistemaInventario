@@ -10,7 +10,6 @@ Proyecto final del curso **Diseño de Patrones (100000SI47)** — UTP, 2026 Cicl
 |---|---|---|
 | _Andy Cesar Duque Calderon_ | _U23314767_ | [andycalderon161121-blip] |
 | _Chumacero Chuquicusma Jampier Smith_ | _U23330025_ | [chumacerochjampier]|
-| _Juliano Josué Córdova Valdiviezo_ | _U24267471_ | [josuecordova]|
 | _Andy Abel Rumiche Lalupu_ | _U23206853_ | [andylalupu07-crear]|
 
 ## Problema que resuelve
