@@ -15,7 +15,7 @@ import javax.swing.table.DefaultTableModel;
 public class VentanaPrincipal extends JFrame {
 
     private final Inventario inventario;
-    private final JComboBox<Producto> comboProductos;
+    private final JComboBox<Producto> comboProductos;   
     private final DefaultTableModel modelo;
     private final JTextArea areaAlertas;
     private final JTextArea historial;
