@@ -11,6 +11,7 @@ public class Main {
             } catch (Exception ignored) {
             }
             new VentanaPrincipal().setVisible(true);
-        });
+            //hola
+        });  
     }
 }
