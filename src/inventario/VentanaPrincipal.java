@@ -15,7 +15,7 @@ import javax.swing.table.DefaultTableModel;
 public class VentanaPrincipal extends JFrame {
 
     private final Inventario inventario;
-    private final JComboBox<Producto> comboProductos;
+    private final JComboBox<Producto> comboProductos;   
     private final DefaultTableModel modelo;
     private final JTextArea areaAlertas;
     private final JTextArea historial;
@@ -101,7 +101,13 @@ public class VentanaPrincipal extends JFrame {
         JButton entrada = new JButton("Registrar entrada (+5)");
         JButton salida = new JButton("Registrar salida (-2)");
         JButton actualizar = new JButton("Actualizar vista");
-        acciones.add(new JLabel("Producto:"));
+       JLabel lblProducto = new JLabel("Producto:");
+       lblProducto.setFont(new Font("Arial",Font.BOLD, 12));
+       acciones.add(lblProducto);
+        
+        
+        
+        
         acciones.add(comboProductos);
         acciones.add(entrada);
         acciones.add(salida);
