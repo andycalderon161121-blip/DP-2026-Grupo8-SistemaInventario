@@ -1,27 +1,149 @@
-@startuml
-interface MovimientoStock
-abstract class MovimientoFactory
-class EntradaFactory
-class SalidaFactory
-class EntradaStock
-class SalidaStock
-class Inventario
-interface ObservadorInventario
-class PanelInventarioObserver
-class AlertaStockObserver
-class Producto
-class VentanaPrincipal
+@startuml diagrama-clases
+title Sistema de control de inventario – Grupo 8\nDiagrama de clases (patrones Factory Method y Observer)
 
+skinparam dpi 150
+skinparam shadowing false
+skinparam roundCorner 8
+skinparam classAttributeIconSize 0
+skinparam nodesep 35
+skinparam ranksep 50
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam titleFontSize 18
+skinparam ArrowColor #455A64
+skinparam ArrowFontSize 11
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #455A64
+  HeaderBackgroundColor #ECEFF1
+  StereotypeFontSize 11
+}
+skinparam package {
+  FontSize 13
+  FontStyle bold
+  BorderColor #90A4AE
+}
+skinparam legend {
+  BackgroundColor #FAFAFA
+  BorderColor #B0BEC5
+}
+hide empty members
+
+package "PATRÓN FACTORY METHOD (creacional)" as PF #E3F2FD {
+  abstract class MovimientoFactory <<Creator>> #BBDEFB {
+    + {abstract} crearMovimiento(): MovimientoStock
+  }
+  class EntradaFactory <<ConcreteCreator>> #BBDEFB {
+    + crearMovimiento(): MovimientoStock
+  }
+  class SalidaFactory <<ConcreteCreator>> #BBDEFB {
+    + crearMovimiento(): MovimientoStock
+  }
+  interface MovimientoStock <<Product>> #90CAF9 {
+    + ejecutar(producto: Producto, cantidad: int): void
+    + getTipo(): String
+  }
+  class EntradaStock <<ConcreteProduct>> #90CAF9 {
+    + ejecutar(producto: Producto, cantidad: int): void
+    + getTipo(): String
+  }
+  class SalidaStock <<ConcreteProduct>> #90CAF9 {
+    + ejecutar(producto: Producto, cantidad: int): void
+    + getTipo(): String
+  }
+}
+
+package "PATRÓN OBSERVER (comportamiento)" as PO #E8F5E9 {
+  class Inventario <<Subject>> #A5D6A7 {
+    - productos: List<Producto>
+    - observadores: List<ObservadorInventario>
+    + Inventario()
+    + agregarObservador(observador: ObservadorInventario): void
+    + getProductos(): List<Producto>
+    + registrarMovimiento(producto: Producto, movimiento: MovimientoStock, cantidad: int): void
+    - notificarObservadores(producto: Producto, tipo: String, cantidad: int): void
+  }
+  interface ObservadorInventario <<Observer>> #C8E6C9 {
+    + actualizar(producto: Producto, tipoMovimiento: String, cantidad: int): void
+  }
+  class PanelInventarioObserver <<ConcreteObserver>> #C8E6C9 {
+    - modelo: DefaultTableModel
+    + PanelInventarioObserver(modelo: DefaultTableModel)
+    + actualizar(producto: Producto, tipoMovimiento: String, cantidad: int): void
+  }
+  class AlertaStockObserver <<ConcreteObserver>> #C8E6C9 {
+    - areaAlertas: JTextArea
+    + AlertaStockObserver(areaAlertas: JTextArea)
+    + actualizar(producto: Producto, tipoMovimiento: String, cantidad: int): void
+  }
+}
+
+package "MODELO Y PRESENTACIÓN" as PM #FFF8E1 {
+  class Producto #FFECB3 {
+    - codigo: String
+    - nombre: String
+    - stock: int
+    - stockMinimo: int
+    + getCodigo(): String
+    + getNombre(): String
+    + getStock(): int
+    + getStockMinimo(): int
+    + aumentarStock(cantidad: int): void
+    + disminuirStock(cantidad: int): void
+    + tieneStockBajo(): boolean
+  }
+  class VentanaPrincipal <<Client>> #FFECB3 {
+    - inventario: Inventario
+    - comboProductos: JComboBox<Producto>
+    - modelo: DefaultTableModel
+    - areaAlertas: JTextArea
+    - historial: JTextArea
+    + VentanaPrincipal()
+    - cargarTabla(): void
+    - realizarMovimiento(factory: MovimientoFactory, cantidad: int): void
+  }
+  class Main #FFECB3 {
+    + {static} main(args: String[]): void
+  }
+}
+
+' ---------- Factory Method ----------
 MovimientoFactory <|-- EntradaFactory
 MovimientoFactory <|-- SalidaFactory
 MovimientoStock <|.. EntradaStock
 MovimientoStock <|.. SalidaStock
-EntradaFactory ..> EntradaStock : crea
-SalidaFactory ..> SalidaStock : crea
-Inventario o-- Producto
-Inventario --> MovimientoStock : ejecuta
+MovimientoFactory ..> MovimientoStock : crea
+EntradaFactory ..> EntradaStock : instancia
+SalidaFactory ..> SalidaStock : instancia
+
+' ---------- Observer ----------
 ObservadorInventario <|.. PanelInventarioObserver
 ObservadorInventario <|.. AlertaStockObserver
-Inventario --> ObservadorInventario : notifica
-VentanaPrincipal --> Inventario
+Inventario o-- "0..*" ObservadorInventario : observadores\n(los notifica)
+
+' ---------- Colaboraciones ----------
+Main ..> VentanaPrincipal : abre
+VentanaPrincipal ..> MovimientoFactory : usa la abstracción
+VentanaPrincipal --> Inventario : inventario
+VentanaPrincipal ..> PanelInventarioObserver : crea y registra
+VentanaPrincipal ..> AlertaStockObserver : crea y registra
+Inventario ..> MovimientoStock : ejecuta
+Inventario *-- "5" Producto : productos
+MovimientoStock ..> Producto : modifica el stock
+
+' ---------- Distribución ----------
+Main -[hidden]down-> VentanaPrincipal
+
+note bottom of ObservadorInventario
+  Los observadores concretos reciben el
+  Producto en actualizar() para leer su stock.
+end note
+
+legend bottom
+  |= Color |= Significado |
+  | <back:#BBDEFB>      </back> | Patrón Factory Method (Creator, Product) |
+  | <back:#A5D6A7>      </back> | Patrón Observer (Subject, Observer) |
+  | <back:#FFECB3>      </back> | Modelo y presentación (Swing) |
+  Flujo: Main → VentanaPrincipal → fábrica.crearMovimiento() → Inventario.registrarMovimiento() → notifica a los observadores
+endlegend
 @enduml
