@@ -19,6 +19,8 @@ public class Inventario {
         productos.add(new Producto("P003", "Aceite (botella)", 8, 3));
         productos.add(new Producto("P004", "Leche (unidad)", 6, 3));
         productos.add(new Producto("P005", "Fanta (lata)", 20, 4));
+        productos.add(new Producto("P006", "Pavo (kg)", 10, 3));
+        productos.add(new Producto("P007", "Inka Kola (botella)", 15, 5));
     }
 
     public void agregarObservador(ObservadorInventario observador) {
